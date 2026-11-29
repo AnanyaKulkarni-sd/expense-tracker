@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -53,22 +52,28 @@ with st.form("expense_form"):
 st.subheader("📋 Your Expenses")
 
 if st.session_state.expenses:
-
     df = pd.DataFrame(st.session_state.expenses)
 
     # Total expenses
     total = df["Amount"].sum()
-
     st.metric("Total Expenses", f"₹{total:.2f}")
 
     # Expense table
     st.dataframe(df, use_container_width=True)
 
+    # Daily expense trend
+    st.subheader("📈 Expenses Over Time")
+    daily_expenses = (
+        df.groupby("Date")["Amount"]
+        .sum()
+        .sort_index()
+        .to_frame(name="Expenses (₹)")
+    )
+    st.line_chart(daily_expenses)
+
     # Category-wise expenses
     st.subheader("📊 Spending by Category")
-
     category_total = df.groupby("Category")["Amount"].sum()
-
     st.bar_chart(category_total)
 
     # Delete expenses
