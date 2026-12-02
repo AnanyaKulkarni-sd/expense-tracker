@@ -62,7 +62,7 @@ if st.session_state.expenses:
     st.dataframe(df, use_container_width=True)
 
     # Daily expense trend
-    st.subheader("📈 Expenses Over Time")
+    st.subheader("📈 Expenses Over Date")
     daily_expenses = (
         df.groupby("Date")["Amount"]
         .sum()
