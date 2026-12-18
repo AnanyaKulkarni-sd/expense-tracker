@@ -63,12 +63,19 @@ if st.session_state.expenses:
 
     # Daily expense trend
     st.subheader("📈 Expenses Over Date")
+
     daily_expenses = (
         df.groupby("Date")["Amount"]
         .sum()
         .sort_index()
         .to_frame(name="Expenses (₹)")
     )
+
+    # Remove time from date display
+    daily_expenses.index = pd.to_datetime(
+        daily_expenses.index
+    ).strftime("%d-%m-%Y")
+
     st.line_chart(daily_expenses)
 
     # Category-wise expenses
